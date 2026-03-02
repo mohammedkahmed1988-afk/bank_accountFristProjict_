@@ -17,7 +17,7 @@ void financialServices(DitalsAccount account) {
         loop = false;
       }
     } else if (option == "2") {
-      if (account.withdrawMethod()) {
+      if (account.depositMethod()) {
         print("Logging out...\n");
         loop = false;
       }
