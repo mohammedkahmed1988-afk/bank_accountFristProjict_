@@ -4,10 +4,9 @@ class DitalsAccount {
   late String name;
   late int Id;
   late String password;
-  double _balance = 0;
   late int pin;
   late double amount;
-
+  double _balance = 0;
   DitalsAccount({
     required this.name,
     required this.password,
@@ -37,7 +36,7 @@ class DitalsAccount {
         print(
           "Your balance is insufficient  Current balance: \($_balance\) 'try agin'",
         );
-        continue;
+        return true;
       }
       _balance -= amount;
       print("Withdrawal successful");
@@ -80,7 +79,7 @@ class DitalsAccount {
       print("Enter your pin to check your balance:");
       int? pin2 = int.tryParse(stdin.readLineSync()!);
       if (pin2 == null || pin2 != pin) {
-        print("Wrong PIN ❌");
+        print("Wrong PIN ");
         continue;
       }
       print("Your balance: $_balance\n");
